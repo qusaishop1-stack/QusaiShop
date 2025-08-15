@@ -259,14 +259,28 @@ function toggleOffer(element) {
   const price = offersPrices[key];
   if (price !== undefined) {
     total += Number(price);
-    breakdownLines.push(`${element.dataset.jewels ? element.dataset.jewels + " جوهرة" : element.dataset.offer} : ${Number(price).toFixed(2)} د.أ`);
+const nameText  = element.dataset.jewels ? `${element.dataset.jewels} جوهرة` : element.dataset.offer;
+const priceText = `${Number(price).toFixed(2)} د.أ`;
+breakdownLines.push(
+  `<span class="item-name">${nameText}</span> : <span class="item-price">${priceText}</span>`
+);
+
   } else {
     breakdownLines.push(`• ${element.dataset.jewels || element.dataset.offer}: ❓ غير معروف`);
   }
 
-  const el = document.getElementById("selected-amount");
+const el = document.getElementById("selected-amount");
+
+if (breakdownLines.length === 0) {
+  // لا يوجد أي عنصر مختار
+  el.textContent = "لم يتم اختيار عرض شحن";
+  el.classList.add("no-selection");
+} else 
+  // يوجد عناصر مختارة
   el.innerHTML = `${breakdownLines.join("<br>")}<br><br><strong>المجموع: ${total.toFixed(2)} د.أ</strong>`;
+  el.classList.remove("no-selection");
 }
+
 
 
   // ===== Toast =====

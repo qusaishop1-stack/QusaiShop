@@ -26,7 +26,7 @@
   <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
 
   <!-- انتبه: كانت هنا محارف مخفية قبل اسم الملف -->
-  <link href="‏‏style1pubg.css" rel="stylesheet"/>
+  <link href="style1.css" rel="stylesheet"/>
   <link href="header.css" rel="stylesheet"/>
 
   <audio id="toast-success-sound" preload="auto" src="success.mp3"></audio>
@@ -36,13 +36,6 @@
     /* اتجاه عام مساعد */
     .rtl { direction: rtl; text-align: right; unicode-bidi: embed; }
 
-    /* ألوان العناوين كما كانت */
-    h1, h2, h3 { color: #DCC7A1 !important; }
-    #selected-amount-container h2 { color: #DCC7A1 !important; }
-    #selected-amount-container .voucher { color: #8C6B3E !important; }
-    body, input, select, button { color: #333 !important; }
-    .footer-title { color: #fff !important; }
-    .footer-icons .icon-box h3, .footer-icons .icon-box p { color: #000 !important; }
 
     /* صندوق الملخص */
     #selected-amount-container {
@@ -261,24 +254,36 @@
       document.querySelectorAll('.offer-box.selected').forEach(el => el.classList.remove('selected'));
       element.classList.add("selected");
 
-      const raw = JSON.parse(localStorage.getItem("offersPrices") || "{}");
-      const offersPrices = raw.prices || raw;
+  const raw = JSON.parse(localStorage.getItem("offersPrices") || "{}");
+  const offersPrices = raw.prices || raw;
 
-      const key   = element.dataset.uc ? `${element.dataset.uc}_uc` : element.dataset.offer;
-      const price = offersPrices[key] ?? offersPrices[key?.toLowerCase()];
-      let total = 0, html = "";
+  let total = 0; 
+  const breakdownLines = [];
+  const key = element.dataset.uc ? `${element.dataset.uc}_uc` : element.dataset.offer;
+  const price = offersPrices[key];
+  if (price !== undefined) {
+    total += Number(price);
+const nameText  = element.dataset.uc ? `${element.dataset.uc} uc` : element.dataset.offer;
+const priceText = `${Number(price).toFixed(2)} د.أ`;
+breakdownLines.push(
+  `<span class="item-name">${nameText}</span> : <span class="item-price">${priceText}</span>`
+);
 
-      if (price !== undefined){
-        total += Number(price);
-        html += element.dataset.uc
-              ? lineHtmlUC(element.dataset.uc, price)
-              : lineHtmlMembership(element.dataset.offer, price);
-      } else {
-        html += `<div class="line"><span>${element.dataset.uc || element.dataset.offer}</span><span class="sep">:</span><span> غير معروف</span></div>`;
-      }
-      html += totalHtml(total);
-      document.getElementById("selected-amount").innerHTML = html;
-    }
+  } else {
+    breakdownLines.push(`• ${element.dataset.uc || element.dataset.offer}: ❓ غير معروف`);
+  }
+
+const el = document.getElementById("selected-amount");
+
+if (breakdownLines.length === 0) {
+  // لا يوجد أي عنصر مختار
+  el.textContent = "لم يتم اختيار عرض شحن";
+  el.classList.add("no-selection");
+} else 
+  // يوجد عناصر مختارة
+  el.innerHTML = `${breakdownLines.join("<br>")}<br><br><strong>المجموع: ${total.toFixed(2)} د.أ</strong>`;
+  el.classList.remove("no-selection");
+}
 
     // ===== Toast =====
     function showToast(message, type="info", duration=3000){

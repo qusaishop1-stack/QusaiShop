@@ -691,11 +691,13 @@ body {
 }
 
 .offer-box img {
-  width: 100px;
-  height: auto;
+  width: 100%;
+  aspect-ratio: 1 / 1;   /* يجعل العرض مساوي للطول */
+  object-fit: cover;     /* قص الصورة لتملأ المربع بدون تشويه */
+  border-radius: 8px;    /* نفس انحناء المربع */
   display: block;
-  margin: 0 auto 5px;
 }
+
 
 .offer-box span {
   display: block;
@@ -1002,11 +1004,47 @@ input[type="number"]#amount, input[type="text"]#userId {
 }
 
 /* 3) اجعل القسيمة داخل صندوق المبلغ تملاً العرض */
+/* تنسيقات المبلغ المطلوب داخل القسيمة */
 #selected-amount-container .voucher {
   text-align: center;       /* توسيط النص أفقيًا */
   display: flex;            /* تفعيل flexbox */
   align-items: center;      /* توسيط عمودي */
   justify-content: center;  /* توسيط أفقي كامل */
+  flex-direction: column;   /* عرض الأسطر فوق بعض */
+}
+
+/* المجموع بخط أسود */
+#selected-amount-container .voucher strong {
+  color: #000;
+}
+
+/* لون اسم السلعة */
+#selected-amount .item-name {
+  color: #006eff;           /* أزرق سماوي */
+  font-weight: 700;
+}
+
+/* لون السعر */
+#selected-amount .item-price {
+  color: #333;
+}
+
+/* لون المجموع */
+#selected-amount strong {
+  color: #222;
+}
+
+/* عند عدم الاختيار يكون النص بالأسود */
+#selected-amount.no-selection {
+  color: #000 !important;
 }
 
 
+
+/* السعر والمجموع يُعرضان يسار-إلى-يمين حتى لا تنعكس "د.أ" */
+#selected-amount .item-price,
+#selected-amount .total-price {
+  direction: rtl;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
