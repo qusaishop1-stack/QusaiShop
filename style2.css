@@ -1,0 +1,267 @@
+body {
+  font-family: 'Tahoma', sans-serif;
+  direction: rtl;
+  background: #fff;
+  padding-bottom: 50px;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+
+#membership-offers {
+  justify-content: center !important;
+}
+
+.offers-box {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 20px;
+  border: 2px solid #007bff;
+  border-radius: 10px;
+  background-color: #f9f9f9;
+}
+
+.offers-box label {
+  font-size: 16px;
+  font-weight: bold;
+  color: #007bff;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.offers-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.offer-box {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  width: 150px; /* أو أي حجم ثابت تريده */
+}
+
+.offer-box:hover {
+  border-color: #007bff;
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.2);
+}
+
+.offer-box img {
+  width: 100px;
+  height: auto;
+  display: block;
+  margin: 0 auto 5px;
+}
+
+.offer-box span {
+  display: block;
+  font-size: 14px;
+  color: #333;
+}
+
+/* استجابة للهواتف */
+@media (max-width: 600px) {
+  .offers-box {
+    padding: 10px;
+    max-width: 100%;
+  }
+
+  .offers-box label {
+    font-size: 13px;
+  }
+
+  .offers-grid {
+    gap: 5px; /* تقليل الفراغات بين المربعات أكثر */
+    justify-content: center;
+  }
+
+  .offer-box {
+    width: 110px; /* تصغير العرض أكثر */
+    padding: 5px 4px; /* تصغير الحواف الداخلية */
+  }
+
+  .offer-box img {
+    width: 85%; /* تقليل حجم الصورة بشكل طفيف */
+    margin: 0 auto 3px;
+    display: block;
+  }
+
+  .offer-box span {
+    font-size: 12px; /* تقليل حجم النص */
+  }
+}
+
+
+
+
+
+
+
+.section-title {
+  margin: 25px 0 10px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #007bff;
+}
+
+/* صندوق تسجيل الدخول */
+.login-box {
+  width: 360px;
+  margin: 30px auto;
+  border: 1px solid #ddd;
+  padding: 20px;
+  border-radius: 6px;
+}
+
+.login-title {
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.login-title span {
+  background-color: red;
+  color: white;
+  border-radius: 4px;
+  padding: 0 6px;
+  margin-right: 6px;
+  font-size: 14px;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+label i {
+  margin-right: 5px;
+  color: #888;
+  cursor: help;
+}
+
+.input-group {
+  display: flex;
+  margin-bottom: 15px;
+}
+
+.input-group input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px 0 0 4px;
+  font-size: 14px;
+}
+
+.input-group button {
+  background-color: #e53935;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 0 4px 4px 0;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.social-icons img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.login-note {
+  font-size: 13px;
+  color: #555;
+}
+
+/* إشعار منبثق */
+#toast {
+  visibility: hidden;
+  min-width: 250px;
+  margin-left: -125px;
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  border-radius: 12px;
+  padding: 16px;
+  position: fixed;
+  z-index: 9999;
+  left: 50%;
+  bottom: 30px;
+  font-size: 16px;
+  box-shadow: 0px 2px 10px rgba(0,0,0,0.2);
+  transition: visibility 0s, opacity 0.5s ease-in-out;
+  opacity: 0;
+}
+
+/* كوبون/قسيمة */
+.voucher {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  white-space: nowrap;
+  padding: 10px 23px;
+  background: #fff;
+  border: 2px dashed #bbb;
+  border-radius: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  background-image:
+    linear-gradient(135deg, rgba(0,0,0,0.02) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(0,0,0,0.02) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(0,0,0,0.02) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(0,0,0,0.02) 25%, #fff 25%);
+  background-size: 14px 14px;
+  background-position: 0 0, 0 7px, 7px -7px, -7px 0px;
+  margin-top: 20px;
+  text-align: right;
+  position: relative;
+}
+
+.voucher::before,
+.voucher::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 0 0 2px #bbb;
+}
+.voucher::before { left: -10px; }
+.voucher::after  { right: -10px; }
+
+/* عرض المبلغ المحدد */
+#selected-amount-container h2 {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: 22px;
+  margin-bottom: 10px;
+  color: #444;
+}

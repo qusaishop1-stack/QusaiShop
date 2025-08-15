@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متجر الخدمات الإلكترونية</title>
+
+  <!-- خطوط وأيقونات -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+  <!-- ملفات الهيدر القديمة -->
+  <link rel="stylesheet" href="header.css" />
+
+  <script src="header.js" defer></script>
+    <link rel="stylesheet" href="header.css">
+
+  <style>
+    .modal {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.5); /* خلفية شفافة */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.modal-content {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  text-align: center;
+}
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      background: #f9f9f9;
+      color: #333;
+      direction: rtl;
+    }
+
+    .search-container {
+      margin: 20px auto;
+      max-width: 600px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 15px;
+    }
+
+    .search-container input[type="text"] {
+      flex: 1;
+      padding: 12px 15px;
+      border: 2px solid #0077cc;
+      border-radius: 25px;
+      font-size: 1rem;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .search-container input[type="text"]:focus {
+      box-shadow: 0 0 5px rgba(0, 119, 204, 0.5);
+      border-color: #005fa3;
+    }
+
+    .search-container button {
+      background-color: #0077cc;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .search-container button:hover {
+      background-color: #005fa3;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+      justify-content: center;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      padding: 20px;
+      text-decoration: none;
+      color: #333;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .card img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      object-position: center;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      user-select: none;
+      background-color: #f0f0f0;
+    }
+
+    .card h2 {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin: 0;
+    }
+
+    .no-results {
+      text-align: center;
+      font-size: 1.2rem;
+      color: #888;
+      margin-top: 30px;
+    }
+
+    /* الهواتف: عرض عنصرين (2 كروت) في السطر */
+    @media (max-width: 768px) {
+      .categories {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+
+    /* عرض الرصيد */
+/* تصميم عرض الرصيد */
+#userBalance {
+  margin: 20px auto;
+  max-width: 600px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: #0077cc;
+  background-color: #fff;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+/* محتوى الرصيد */
+.balance-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* نص الرصيد */
+#balanceText {
+  margin-right: 10px;
+}
+
+/* تأثير تحميل الرصيد */
+.loading-spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #0077cc;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  animation: spin 1s linear infinite;
+  display: none; /* إخفاء حتى يبدأ التحميل */
+}
+
+/* حركة التحميل */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* صورة الدولار */
+#userBalance img {
+  width: 30px;
+  height: 30px;
+  margin-left: 10px;
+}
+
+
+
+
+    /* زر تسجيل الدخول */
+/* زر تسجيل الدخول */
+#loginBtn {
+  position: fixed;
+  top: 5px;
+  left: 20px;
+  background-color: #0077cc;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  z-index: 9999;
+  transition: 0.3s;
+  visibility: visible; /* يظهر أو يختفي بدون تغيير موقعه */
+}
+
+/* زر تسجيل الخروج */
+#logoutBtn {
+  position: fixed;
+  top: 5px;
+  left: 160px;
+  background-color: #cc0000;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  z-index: 9999;
+  transition: 0.3s;
+  visibility: hidden; /* يبدأ مخفي لكن يحتفظ بمكانه */
+}
+
+/* التأثير عند تمرير المؤشر */
+#loginBtn:hover {
+  background-color: #005fa3;
+}
+
+#logoutBtn:hover {
+  background-color: #990000;
+}
+
+    .login-modal {
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 400px;
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.modal-content input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+.modal-content button {
+  padding: 10px;
+  background: #0077cc;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.modal-content button:hover {
+  background: #005fa3;
+}
+.modal-content .close {
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.card.maintenance {
+  background-color: #e0e0e0 !important;
+  pointer-events: none;
+  opacity: 0.7;
+}
+.card.maintenance h2 {
+  color: #a00;
+}
+.card.maintenance img {
+  filter: grayscale(100%);
+}
+/* تأثير اللمعة للبطاقات أثناء التحميل */
+.card.loading {
+  position: relative;
+  background: #f0f0f0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* إخفاء المحتوى مؤقتًا */
+.card.loading img,
+.card.loading h2 {
+  visibility: hidden;
+}
+
+/* اللمعة المتحركة */
+.card.loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -150px;
+  width: 100px;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: shimmer 1.2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    right: -150px;
+  }
+  100% {
+    right: 100%;
+  }
+}
+
+
+
+  </style>
+</head>
+<body>
+
+<div id="headerContainer"></div>
+<div id="sidebarContainer"></div>
+
+
+
+
+    <div class="loading-spinner" id="loadingSpinner"></div>
+  </div>
+</div>
+
+
+  <!-- البحث -->
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="ابحث عن الخدمات أو التصنيفات..." aria-label="بحث" />
+    <button id="searchButton" aria-label="زر البحث"><i class="fas fa-search"></i></button>
+  </div>
+
+
+  <main>
+    <section class="categories" id="categoriesContainer">
+      <a href="games.html" class="card" data-title="الألعاب">
+        <img src="https://i.ibb.co/994dB6Fk/1447-02-20-12-50-36-771e27aa.jpg" alt="ألعاب" />
+        <h2>الألعاب</h2>
+      </a>
+      <a href="social.html" class="card" data-title="مواقع التواصل الاجتماعي">
+        <img src="https://i.ibb.co/MyYrbF6R/social.webp" alt="التواصل الاجتماعي" />
+        <h2>مواقع التواصل</h2>
+      </a>
+      <a href="software.html" class="card" data-title="اشتراكات البرامج">
+        <img src="https://i.ibb.co/zT2QY2vX/software.webp" alt="البرامج" />
+        <h2>اشتراكات البرامج</h2>
+      </a>
+        <a href="map.html" class="card" data-title="خرائط Google">
+        <img src="https://i.ibb.co/cXQ1mG6y/prod-68632f4bac1c0-1.jpg" alt="خرائط Google" />
+        <h2>خدمات خرائط</h2>
+      </a>
+    </section>
+    <p class="no-results" id="noResults" style="display:none;">عذراً، لم يتم العثور على نتائج.</p>
+  </main>
+
+  <script>
+
+    function generateAuthKey() {
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  let key = '';
+  for (let i = 0; i < 36; i++) {
+    key += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  return key;
+}
+
+    // إعداد Firebase
+const firebaseConfig = {
+  apiKey: "AIzaSyB6dC1UAS0-ilt-dj9UpcLIPljwbI3FCZs",
+  authDomain: "qusaystore-ec327.firebaseapp.com",
+  projectId: "qusaystore-ec327",
+  storageBucket: "qusaystore-ec327.firebasestorage.app",
+  messagingSenderId: "701743074708",
+  appId: "1:701743074708:web:defc2de594567b6624d381",
+  measurementId: "G-00R4XQCB1V"
+};
+  firebase.initializeApp(firebaseConfig);
+
+  const auth = firebase.auth();
+  const db = firebase.firestore();
+
+// دالة تحميل الرصيد
+
+
+function closeResetModal() {
+  resetModal.style.display = 'none';
+}
+auth.onAuthStateChanged(user => {
+  if (user && user.emailVerified) {
+    loadUserBalance(user.uid);
+  } else {
+    document.getElementById('balanceAmount').textContent = 'يجب تسجيل الدخول اولا';
+  }
+});
+auth.onAuthStateChanged(async (user) => {
+  if (user && user.emailVerified) {
+    const userRef = db.collection('users').doc(user.uid);
+    const docSnap = await userRef.get();
+
+    if (docSnap.exists) {
+      const data = docSnap.data();
+
+      // ✅ التحقق من الحظر
+      if (data.isBanned === true) {
+        document.body.innerHTML = `
+          <div class="modal">
+            <div class="modal-content">
+              <h2>🚫 تم تعليق الحساب</h2>
+              <p>تم تعليق حسابك بسبب أنشطة مشبوهة. إذا كنت تعتقد أن هذا خطأ، يرجى التواصل معنا.</p>
+              <button id="logoutBtnFromBan" style="
+                margin-top: 20px;
+                background-color: #cc0000;
+                color: white;
+                padding: 10px 20px;
+                border: none;
+                border-radius: 8px;
+                font-size: 1rem;
+                cursor: pointer;
+              ">
+                تسجيل الخروج
+              </button>
+            </div>
+          </div>
+        `;
+
+        // زر تسجيل الخروج
+        document.getElementById('logoutBtnFromBan').addEventListener('click', () => {
+          firebase.auth().signOut().then(() => {
+            window.location.href = "login.html";
+          });
+        });
+
+        return; // إيقاف أي تنفيذ لاحق
+      }
+
+      // ✅ إنشاء authkey إذا لم يكن موجودًا
+      if (!data.authkey) {
+        const authkey = generateAuthKey();
+        await userRef.set({ authkey }, { merge: true });
+      }
+
+      // ✅ تحميل الرصيد والتحقق من رقم الهاتف
+      loadUserBalance(user.uid);
+      checkAndRequestPhoneNumber(user);
+
+      // ✅ تطبيق حالة البطاقات (الإغلاق حسب Firestore)
+    }
+  } else {
+    document.getElementById('balanceAmount').textContent = 'يجب تسجيل الدخول اولا';
+  }
+});
+
+
+applyCardsVisibility();
+
+
+
+function checkAndRequestPhoneNumber(user) {
+  const userRef = db.collection('users').doc(user.uid);
+
+  userRef.get().then(doc => {
+    const data = doc.data();
+    if (!data || !data.phone) {
+      showPhoneModal(user.uid);
+    }
+  });
+}
+
+function showPhoneModal(uid) {
+  // إنشاء نافذة لإدخال رقم الهاتف بنفس شكل التسجيل
+  const modal = document.createElement('div');
+  modal.className = 'modal';
+
+  modal.innerHTML = `
+    <div class="modal-content" style="position: relative;">
+      <span class="close" onclick="this.parentElement.parentElement.remove()">&times;</span>
+      <h3>يرجى إدخال رقم هاتفك</h3>
+      <input type="tel" id="phoneInput" placeholder="أدخل رقم الهاتف" />
+      <button onclick="savePhoneNumber('${uid}')">حفظ</button>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+}
+
+function savePhoneNumber(uid) {
+  const phone = document.getElementById('phoneInput').value.trim();
+
+  if (!phone || phone.length < 6) {
+    alert('يرجى إدخال رقم هاتف صحيح.');
+    return;
+  }
+
+  db.collection('users').doc(uid).update({ phone }).then(() => {
+    alert('تم حفظ رقم الهاتف بنجاح.');
+    document.querySelector('.modal').remove();
+  }).catch(() => {
+    alert('حدث خطأ أثناء حفظ الرقم.');
+  });
+}
+
+function applyCardsVisibility() {
+  const cards = document.querySelectorAll('.card');
+  const statesRef = db.collection('states');
+
+  statesRef.onSnapshot(snapshot => {
+    const statesMap = {};
+
+    snapshot.forEach(doc => {
+      statesMap[doc.id] = doc.data().state;
+    });
+
+    cards.forEach(card => {
+      const originalHref = card.dataset.originalHref || card.getAttribute('href');
+      const pageName = originalHref.replace('.html', '');
+      const state = statesMap[pageName];
+
+      // حفظ الرابط الأصلي في data-* لتتم استعادته لاحقًا
+      card.dataset.originalHref = originalHref;
+
+      const titleEl = card.querySelector('h2');
+      const originalTitle = card.dataset.originalTitle || titleEl.textContent;
+      card.dataset.originalTitle = originalTitle;
+
+      card.classList.remove('loading');
+
+      if (state === 'off') {
+        card.removeAttribute('href');
+        card.classList.add('maintenance');
+        if (titleEl) titleEl.textContent = '🚧 مغلق للصيانة';
+      } else {
+        // إعادة الحالة الطبيعية
+        card.setAttribute('href', card.dataset.originalHref);
+        card.classList.remove('maintenance');
+        if (titleEl) titleEl.textContent = card.dataset.originalTitle;
+      }
+    });
+  }, error => {
+    console.error("فشل مراقبة تغييرات البطاقات:", error);
+  });
+}
+
+
+document.querySelectorAll('.card').forEach(card => {
+  card.classList.add('loading');
+});
+
+
+  </script>
+</body>
+</html>
