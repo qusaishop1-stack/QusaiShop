@@ -14,16 +14,50 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
   <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
   <link href="style1.css" rel="stylesheet"/>
-  <link href="style3.css" rel="stylesheet"/>
-  <link href="style2.css" rel="stylesheet"/>
   <link href="header.css" rel="stylesheet"/>
   <script defer src="header.js"></script>
   <script defer src="atff.js"></script>
   <script defer src="script.js"></script>
   <audio id="toast-success-sound" preload="auto" src="success.mp3"></audio>
   <audio id="toast-error-sound" preload="auto" src="error.mp3"></audio>
-  <style></style>
- </head>
+  <style>
+    /* اتجاه عام مساعد */
+    .rtl { direction: rtl; text-align: right; unicode-bidi: embed; }
+
+
+    /* صندوق الملخص */
+    #selected-amount-container {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      text-align: center !important;
+      margin:20px auto;max-width:400px;padding:20px;
+      border:2px solid #007bff;border-radius:10px;background:#f9f9f9;font-weight:bold;
+    }
+    #selected-amount-container h2 { margin-bottom: 10px !important; }
+
+    /* ✅ القسيمة RTL مع عزل الإنجليزية */
+    #selected-amount-container .voucher{
+      display:block !important;
+      margin:0 auto !important;
+      direction: rtl;
+      text-align: right;
+      unicode-bidi: isolate;
+      font-weight: 700;
+    }
+    .voucher .line{ direction: rtl; text-align: right; margin: 10px 0; }
+    .voucher .ltr{ direction: ltr; unicode-bidi: isolate; display:inline-block; white-space: nowrap; }
+    .voucher .sep{ unicode-bidi: isolate; display:inline-block; padding: 0 .15rem; }
+    .voucher .price{ white-space: nowrap; }
+
+    /* البطاقات + تغطية "غير متوفر" */
+    .offer-box { position: relative; cursor: pointer; }
+    .offer-box.disabled { opacity: .4; cursor: not-allowed; }
+    .offer-box .unavailable-badge{
+      position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+      background:rgba(0,0,0,.35); color:#fff; font-weight:700; border-radius:12px;
+    }
+  </style> </head>
  <body>
   <div id="headerContainer"></div>
   <div id="sidebarContainer"></div>
@@ -39,6 +73,7 @@
       <div id="agreement-text"></div>
     </div>
   </div>
+
 
   <!-- Toast (مرتين في ملفك الأصلي؛ نُبقي واحدًا فقط لتجنب التعارض) -->
   <div id="toast" style="
