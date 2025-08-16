@@ -1270,8 +1270,7 @@
       });
   }
 
-  /***** دخول Google — لا نصفر الرصيد + لا نغيّر webuid إن كان موجودًا *****/
-  const googleLogin = document.getElementById("googleLogin");
+  /***** دخول Google — لا نصفر الرصيد + لا نغيّر webuid إن كان موجودًا *****/  const googleLogin = document.getElementById("googleLogin");
   if (googleLogin) {
     googleLogin.addEventListener("click", async () => {
       const provider = new GoogleAuthProvider();
@@ -1282,29 +1281,50 @@
         const userRef  = doc(db, "users", user.uid);
         const userSnap = await getDoc(userRef);
 
-        // نجهّز بيانات للدمج بدون لمس balance
-        const dataToMerge = {
-          username: user.displayName || "مستخدم Google",
-          useruid: user.uid,
-          level: 'زبون'
-        };
-
-        // لا نولّد webuid إلا إذا كان مفقودًا
-        if (!userSnap.exists() || !userSnap.data().webuid) {
-          dataToMerge.webuid = generateWebUID();
+        if (!userSnap.exists()) {
+          // ── إنشاء أول مرة: مسموح ضبط الحقول المجمّدة
+          await setDoc(userRef, {
+            username: user.displayName || "مستخدم Google",
+            useruid: user.uid,
+            level: "زبون",
+            webuid: generateWebUID(),
+            authkey: generateAuthKey(),
+            balance: 0
+          }, { merge: false });
+        } else {
+          // ── ترقية محدودة: لا نلمس username/useruid/level/balance...
+          const patch = {};
+          const d = userSnap.data() || {};
+          if (!d.webuid)  patch.webuid  = generateWebUID();
+          if (!d.authkey) patch.authkey = generateAuthKey();
+          if (Object.keys(patch).length) {
+            await setDoc(userRef, patch, { merge: true });
+          }
         }
-        // لا نولّد authkey إلا إذا كان مفقودًا
-        if (!userSnap.exists() || !userSnap.data().authkey) {
-          dataToMerge.authkey = generateAuthKey();
-        }
 
-        await setDoc(userRef, dataToMerge, { merge: true });
-
+        // إنشاء أسرار ثابتة عند الحاجة
         await createSecretsIfNeeded(user.uid);
-        await rotateSessionKey(user.uid);
+
+        // تدوير جلسة session إن كانت القواعد تسمح، وإلا نحفظ محليًا
+        try {
+          await rotateSessionKey(user.uid);
+        } catch (e) {
+          if (e?.code === "permission-denied") {
+            // بديل آمن: نولّد جلسة محلية فقط لتجنّب تعطل التدفّق
+            const localSess = {
+              sessionKey: generateSessionKey(),
+              createdAt: Date.now(),
+              ttlSeconds: 60 * 60 * 24 * 7
+            };
+            localStorage.setItem("session_fallback", JSON.stringify(localSess));
+          } else {
+            throw e;
+          }
+        }
 
         // التحقق من وجود الهاتف قبل عرض المودال
-        const hasPhone = userSnap.exists() && !!userSnap.data().phone;
+        const freshSnap = await getDoc(userRef); // نقرأ أحدث نسخة
+        const hasPhone = freshSnap.exists() && !!freshSnap.data().phone;
         if (!hasPhone) {
           const phoneModal = document.getElementById("googlePhoneModal");
           if (phoneModal) {
@@ -1326,12 +1346,16 @@
         }
 
       } catch (error) {
-        const msg = error?.code ? translateFirebaseError(error.code) : "حدث خطأ أثناء محاولة الدخول باستخدام Google.";
+        const msg = error?.code 
+          ? translateFirebaseError(error.code) 
+          : "حدث خطأ أثناء محاولة الدخول باستخدام Google.";
         const loginError = document.getElementById('loginError');
-        loginError.textContent = msg;
+        if (loginError) loginError.textContent = msg;
       }
     });
   }
+
+  
 
   /***** حفظ هاتف Google (كتابة فقط) *****/
   const savePhoneBtn = document.getElementById("savePhoneBtn");
