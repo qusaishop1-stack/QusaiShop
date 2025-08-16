@@ -147,7 +147,7 @@ async function sendOrder() {
   const pid = document.getElementById("player-id").value.trim();
   const selectedOffers = Array.from(document.querySelectorAll('.offer-box.selected')).map(el => ({
     type: el.dataset.type,
-    uc: el.dataset.uc || null,
+    tokens: el.dataset.tokens || null,
     offerName: el.dataset.offer || null
   }));
 
