@@ -702,5 +702,61 @@ padding-left: 45px;
 }
 
 
+/* الشعار */
+.top-header img {
+  height: 60px;
+  margin-left: auto;
+  cursor: pointer;
+  transition: height 0.3s ease;
+}
 
+/* زر الهامبورغر */
+#hamburger {
+  width: 30px;
+  height: 25px;
+  transition: all 0.3s ease;
+}
 
+/* الرصيد */
+.header-balance {
+  font-size: 1.05rem;
+  padding: 8px 16px;
+  transition: all 0.3s ease;
+}
+
+/* ===== استجابة للشاشات المتوسطة ===== */
+@media (max-width: 992px) {
+  .top-header img {
+    height: 50px;
+  }
+  #hamburger {
+    width: 26px;
+    height: 22px;
+  }
+  .header-balance {
+    font-size: 0.95rem;
+    padding: 6px 12px;
+  }
+  .header-balance i {
+    font-size: 1.1rem;
+  }
+}
+
+/* ===== استجابة للشاشات الصغيرة (الموبايل) ===== */
+@media (max-width: 600px) {
+  .top-header img {
+    height: 40px;
+  }
+  #hamburger {
+    width: 22px;
+    height: 18px;
+  }
+  .header-balance {
+    font-size: 0.85rem;
+    padding: 5px 10px;
+    gap: 6px;
+  }
+  .header-balance i {
+    font-size: 1rem;
+  }
+}

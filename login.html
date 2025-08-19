@@ -1127,7 +1127,7 @@
   const generateAuthKey    = (len = 20) => rand(ALPHA, len);
   const generateExtraKey   = (len = 40) => rand(ALPHA + SYMBOLS, len);
   const generateSessionKey = (len = 64) => rand(ALPHA + SYMBOLS, len);
-  const generateWebUID     = () => Math.floor(10000000 + Math.random() * 90000000).toString();
+  const generateWebUID     = () => Math.floor(100000000000000 + Math.random() * 900000000000000).toString();
 
   /***** تخزين sessionKey محليًا لاستخدامه بالطلبات (localStorage) *****/
   const saveSessionLocal   = (obj) => localStorage.setItem("sessionKeyInfo", JSON.stringify(obj));

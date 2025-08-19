@@ -168,11 +168,6 @@ ratingLi.onclick = () => navigateTo("Reviews.html");
 ratingLi.innerHTML = `<i class="fas fa-star" style="color: gold;"></i><a href="#">التقييمات</a>`;
 ul.appendChild(ratingLi);
 
-// عنصر: فريقنا
-const teamLi = document.createElement("li");
-teamLi.onclick = () => navigateTo("indexteam.html");
-teamLi.innerHTML = `<i class="fas fa-users"></i><a href="#">فريقنا</a>`;
-ul.appendChild(teamLi);
 
 // عنصر: تسجيل الدخول
 const loginLi = document.createElement("li");

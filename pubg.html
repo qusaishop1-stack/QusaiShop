@@ -28,6 +28,9 @@
   <!-- انتبه: كانت هنا محارف مخفية قبل اسم الملف -->
   <link href="style1.css" rel="stylesheet"/>
   <link href="header.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="loader.css">
+<script src="loader.js" defer></script>
+
 
   <audio id="toast-success-sound" preload="auto" src="success.mp3"></audio>
   <audio id="toast-error-sound" preload="auto" src="error.mp3"></audio>
@@ -75,17 +78,10 @@
   <div id="headerContainer"></div>
   <div id="sidebarContainer"></div>
 
-  <div id="user-agreement">
-    <div class="agreement-box">
-      <h2>مرحباً بك</h2>
-      <p>يرجى قراءة القوانين والموافقة للمتابعة في استخدام الموقع.</p>
-      <div class="agreement-buttons">
-        <button class="btn-read" onclick="toggleAgreementText()">📄 قراءة القوانين</button>
-        <button class="btn-accept" onclick="acceptAgreement()">✅ أوافق</button>
-      </div>
-      <div id="agreement-text"></div>
-    </div>
-  </div>
+  <div id="preloader">
+  <div class="loader"></div>
+</div>
+
 
   <!-- Toast -->
   <div id="toast" style="
